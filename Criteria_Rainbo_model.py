@@ -27,19 +27,19 @@ def getBasinParameters(basin):
       alpha_runoff = 0.18     # decay factor: % of runoff that leaves the system in one hour
       zeroIdro = 0.05         # [m] minimum water level
       hMax = 2.6              # [m] maximum water level
-      k = 0.10                # factor controlling signal response (higher, increase level)
+      k = 0.09                # factor controlling signal response (higher, increase level)
       referenceLevel = 1.25   # [m]
-      swc0 = 17               # [mm] swc value to be associated with the reference level
+      swc0 = 18               # [mm] swc value to be associated with the reference level
       baseFlow = 0.4          # [mm] hourly base flow when basin is over FC
 
     if basin == ZENA:
-      alpha_runoff = 0.18     # decay factor: % of runoff that leaves the system in one hour
+      alpha_runoff = 0.16     # decay factor: % of runoff that leaves the system in one hour
       zeroIdro = 0.0          # [m] minimum water level
-      hMax = 4.0              # [m] maximum water level
+      hMax = 3.0              # [m] maximum water level
       k = 0.11                # factor controlling signal response (higher, increase level)
       referenceLevel = 1.25   # [m]
-      swc0 = 16               # [mm] swc value to be associated with the reference level
-      baseFlow = 0.2          # [mm] hourly base flow when basin is over FC
+      swc0 = 19               # [mm] swc value to be associated with the reference level
+      baseFlow = 0.4          # [mm] hourly base flow when basin is over FC
 
     m = (hMax - referenceLevel) / referenceLevel
     
@@ -50,10 +50,10 @@ def getBasinParameters(basin):
 # deficit90: current water deficit in 90 cm of soil
 def getSoilInfiltration(basin, deficit90):
     if basin == QUADERNA:
-        infMax = 2.0        # mm/hour representative of very dry soil
+        infMax = 3.0        # mm/hour representative of very dry soil
         infMin = 0.2        # mm/hour representative of saturated soil
     if basin == ZENA:
-        infMax = 2.0        # mm/hour representative of very dry soil
+        infMax = 4.0        # mm/hour representative of very dry soil
         infMin = 0.2        # mm/hour representative of saturated soil
     if basin == RAVONE:
         infMax = 6.0        # mm/hour representative of very dry soil
