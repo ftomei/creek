@@ -48,7 +48,7 @@ def getBasinParameters(basin):
       hMax = 4.0                # [m] maximum water level
       k = 0.09                  # factor controlling signal response (higher, increase level)
       referenceLevel = 1.25     # [m]
-      swc0 = 17                 # [mm] swc value to be associated with the reference level
+      swc0 = 18                 # [mm] swc value to be associated with the reference level
       baseFlow = 0.4            # [mm] hourly base flow when basin is over FC
 
     m = (hMax - referenceLevel) / referenceLevel
