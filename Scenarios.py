@@ -18,7 +18,6 @@ if basin == rainbo.RAVONE:
     fileName = 'Test_2024-10-19.csv'
 elif basin == rainbo.QUADERNA:
     fileName = 'Quaderna_2023_05_16.csv'
-    #fileName = 'Quaderna_2015_03_25.csv'
 elif basin == rainbo.ZENA:
     fileName = 'NoObs_2023-05-16.csv'
 elif basin == rainbo.BEVANO:
@@ -47,9 +46,7 @@ deficit90 = df_daily[df_daily.index == (date0 - timedelta(days=1)).strftime("%Y-
 # basin parameters
 alpha_runoff, zeroIdro, hMax, m, k, swc0, baseFlow = rainbo.getBasinParameters(basin)
 
-startLevel = zeroIdro
-if deficit35 < 0:
-    startLevel = zeroIdro - deficit35 * 0.01
+startLevel = df_in['Livello'].values[0]
 
 # compute
 df_out = rainbo.creek(basin, df_in, precName, deficit35, deficit90, startLevel)
