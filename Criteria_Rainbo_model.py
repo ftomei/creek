@@ -206,7 +206,7 @@ def creek(basin, df_in, precFieldName, deficit35, deficit90, startLevel):
         currentDate = df_in.index[j]
 
         # compute current surface water content and water level
-        waterLevel, currentSWC, currentWHC, LeafIntercepted = computeWaterLevel(basin, currentDate, timeStep, precipitation[j],
+        waterLevel, currentSWC, currentWHC, LeafIntercepted = computeWaterLevel(basin, currentDate, timeStep, precipitation.iloc[j],
                                                               currentSWC, currentWHC, LeafIntercepted, isBaseFlow)
         estLevel[j] = waterLevel
         swc_out[j] = currentSWC
