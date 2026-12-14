@@ -7,6 +7,7 @@ import numpy as np
 RAVONE = 1
 QUADERNA = 2
 ZENA = 3
+BEVANO = 4
 
 NODATA = -9999
 
@@ -41,6 +42,15 @@ def getBasinParameters(basin):
       swc0 = 19               # [mm] swc value to be associated with the reference level
       baseFlow = 0.4          # [mm] hourly base flow when basin is over FC
 
+    if basin == BEVANO:
+      alpha_runoff = 0.06       # decay factor: % of runoff that leaves the system in one hour
+      zeroIdro = 0.0            # [m] minimum water level
+      hMax = 4.0                # [m] maximum water level
+      k = 0.09                  # factor controlling signal response (higher, increase level)
+      referenceLevel = 1.25     # [m]
+      swc0 = 17                 # [mm] swc value to be associated with the reference level
+      baseFlow = 0.4            # [mm] hourly base flow when basin is over FC
+
     m = (hMax - referenceLevel) / referenceLevel
     
     return alpha_runoff, zeroIdro, hMax, m, k, swc0, baseFlow
@@ -57,6 +67,9 @@ def getSoilInfiltration(basin, deficit90):
         infMin = 0.2        # mm/hour representative of saturated soil
     if basin == RAVONE:
         infMax = 6.0        # mm/hour representative of very dry soil
+        infMin = 0.2        # mm/hour representative of saturated soil
+    if basin == BEVANO:
+        infMax = 3.0        # mm/hour representative of very dry soil
         infMin = 0.2        # mm/hour representative of saturated soil
         
     deficit90max = 150

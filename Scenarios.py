@@ -21,6 +21,8 @@ elif basin == rainbo.QUADERNA:
     #fileName = 'Quaderna_2015_03_25.csv'
 elif basin == rainbo.ZENA:
     fileName = 'NoObs_2023-05-16.csv'
+elif basin == rainbo.BEVANO:
+    fileName = 'Bevano_2023_05_16.csv'
 else:
     print("Wrong basin")
     exit()

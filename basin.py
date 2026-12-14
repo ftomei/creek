@@ -1,9 +1,20 @@
 import glob
 import Criteria_Rainbo_model as rainbo
 
-basin = rainbo.QUADERNA
+basin = rainbo.BEVANO
+
+if basin == rainbo.BEVANO:
+    # km2 34.46
+    inputPath = "./INPUT/BEVANO/"
+    outputPath = "./OUTPUT/BEVANO/"
+    criteriaOutputFileName = inputPath + "CriteriaOutput/Bevano.csv"
+    all_files = glob.glob(inputPath + "Bevano_*.csv")
+    precName = 'P30'
+    alarmLevels = [1.5, 2.2, 3.2]
+    shift_hours = 0.0
 
 if basin == rainbo.RAVONE:
+    # km2 6.17
     inputPath = "./INPUT/RAVONE/"
     outputPath = "./OUTPUT/RAVONE/"
     criteriaOutputFileName = inputPath + "CriteriaOutput/Ravone.csv"
@@ -14,6 +25,7 @@ if basin == rainbo.RAVONE:
 
 
 if basin == rainbo.QUADERNA:
+    # km2 23
     inputPath = "./INPUT/QUADERNA/"
     outputPath = "./OUTPUT/QUADERNA/"
     criteriaOutputFileName = inputPath + "CriteriaOutput/Quaderna.csv"
@@ -24,6 +36,7 @@ if basin == rainbo.QUADERNA:
 
 
 if basin == rainbo.ZENA:
+    # km2 77.8 (a Farneto)
     inputPath = "./INPUT/ZENA/"
     outputPath = "./OUTPUT/ZENA/"
     criteriaOutputFileName = inputPath + "CriteriaOutput/Zena.csv"

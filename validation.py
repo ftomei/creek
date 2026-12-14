@@ -63,9 +63,7 @@ for fileName in all_files:
     # basin parameters
     alpha_runoff, zeroIdro, hMax, m, k, swc0, baseFlow = rainbo.getBasinParameters(basin)
 
-    startLevel = zeroIdro
-    if deficit35 < 0:
-        startLevel = zeroIdro - deficit35 * 0.01
+    startLevel = df_in['Livello'].values[0]
  
     # Run Criteria-Rainbo model with df_in in input and wch35/whc90
     df = rainbo.creek(basin, df_in, precName, deficit35, deficit90, startLevel)
